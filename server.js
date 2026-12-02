@@ -1,4 +1,7 @@
+
+require('dotenv').config();
 const express = require('express')
+
 const connectdb = require('./config/db_config')
 const StudentRoutes = require("./routes/StudentRoutes")
 const TrainerRoutes = require("./routes/TrainerRoutes")
