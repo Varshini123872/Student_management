@@ -1,31 +1,53 @@
 const Students = require("../models/StudentsModel");
 
 const getStudents = async (req, res) => {
-  try {
-    let result = {};
-    const data = req.query.name;
+      try {
+        let result = {};
+        console.log("hello")
+        const data = req.query.name;
 
-    if (data) {
-      result = await Students.find({ name: data, isDeleted: false });
-      res.send({
-        data: result,
-      });
-    } else {
-      result = await Students.find({ isDeleted: false });
-      res.send({
-        data: result,
-      });
-    }
-  } catch (err) {
-    res.send(err);
-  }
-};
+      
+        const page = Number(req.query.page) || 1;
+        const limit = Number(req.query.limit) || 10;
+
+        const skip = (page - 1) * limit;
+
+        if (data) {
+          result = await Students.find({
+            name: data,
+            isDeleted: false
+          })
+            .skip(skip)
+            .limit(limit);
+
+          res.send({
+            data: result,
+          });
+
+        } else {
+          result = await Students.find({
+            isDeleted: false
+          })
+            .skip(skip)
+            .limit(limit);
+
+          res.send({
+            data: result,
+          });
+        }
+
+      } catch (err) {
+        res.send(err);
+      }
+    };
 
 const addStudent = async (req, res) => {
   try {
+     console.log("BODY:", req.body);
     const user = req.body;
-    const add = new Students(user);
-    const result = await add.save();
+    // const add = new Students(user);
+    // const result = await add.save();
+    const result = await Students.insertMany(user);
     res.status(200).json({
       message: "data saved",
       data: result,
