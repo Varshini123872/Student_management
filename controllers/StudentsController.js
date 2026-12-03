@@ -3,7 +3,7 @@ const Students = require("../models/StudentsModel");
 const getStudents = async (req, res) => {
       try {
         let result = {};
-        console.log("hello")
+        
         const data = req.query.name;
 
       
@@ -43,7 +43,7 @@ const getStudents = async (req, res) => {
 
 const addStudent = async (req, res) => {
   try {
-     console.log("BODY:", req.body);
+   
     const user = req.body;
     // const add = new Students(user);
     // const result = await add.save();
